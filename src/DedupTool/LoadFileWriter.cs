@@ -12,16 +12,33 @@ public static class LoadFileWriter
 
     public static string ToCsv(IEnumerable<LoadFileRow> rows)
     {
-        // Ingest job expects LF line endings regardless of platform.
         var sb = new StringBuilder();
         sb.Append(Header).Append('\n');
         foreach (var r in rows)
         {
-            sb.Append(string.Join(",",
-                r.DocId, r.FamilyId, r.ParentId, r.Custodian,
-                r.DocType, r.FileName, r.SentDate, r.Hash)).Append('\n');
+            sb.AppendJoin(',', new[]
+            {
+                EscapeCsv(r.DocId),
+                EscapeCsv(r.FamilyId),
+                EscapeCsv(r.ParentId),
+                EscapeCsv(r.Custodian),
+                EscapeCsv(r.DocType),
+                EscapeCsv(r.FileName),
+                EscapeCsv(r.SentDate),
+                EscapeCsv(r.Hash),
+            }).Append('\n');
         }
         return sb.ToString();
+    }
+
+    private static string EscapeCsv(string value)
+    {
+        if (value.IndexOfAny(new[] { ',', '"', '\r', '\n' }) < 0)
+        {
+            return value;
+        }
+
+        return '"' + value.Replace("\"", "\"\"", StringComparison.Ordinal) + '"';
     }
 
     public static void Write(string path, IEnumerable<LoadFileRow> rows)

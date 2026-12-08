@@ -40,7 +40,7 @@ An attachment may itself have attachments (for example, an email attached to an 
 
 3.2 Two attachments are duplicates if they have the same `sha256`.
 
-3.3 The same email is routinely collected from more than one mailbox: the sender's Sent Items and each recipient's Inbox. These copies are duplicates of each other even though their raw bytes, and therefore their `sha256` values, differ (headers, encodings, and line endings vary between mailboxes). The tool must recognise them as duplicates.
+3.3 The same email is routinely collected from more than one mailbox: the sender's Sent Items and each recipient's Inbox. These copies are duplicates of each other even though their raw bytes, and therefore their `sha256` values, differ (headers, encodings, and line endings vary between mailboxes). The tool must recognize them as duplicates.
 
 3.4 Deduplication is performed across the entire batch.
 
